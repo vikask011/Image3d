@@ -11,7 +11,7 @@ async function generateModel() {
   const viewer = document.getElementById("viewer");
 
   if (data.model_url) {
-    viewer.src = data.model_url; // use embedUrl directly
+    viewer.src = data.model_url;
   } else {
     alert("Model not found: " + (data.error || "Unknown error"));
   }

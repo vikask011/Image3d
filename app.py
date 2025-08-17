@@ -4,7 +4,7 @@ import requests
 app = Flask(__name__)
 
 SKETCHFAB_API_URL = "https://api.sketchfab.com/v3/search"
-API_TOKEN = "bbbb1b4778fb4052b05d7a540c0c08a6"  # replace with your real Sketchfab API token
+API_TOKEN = "" 
 
 @app.route("/")
 def index():
@@ -22,7 +22,7 @@ def generate():
     if response.status_code == 200:
         results = response.json().get("results", [])
         if results:
-            model_url = results[0]["embedUrl"]  # already an embed link
+            model_url = results[0]["embedUrl"]
             return jsonify({"model_url": model_url})
         else:
             return jsonify({"error": "No model found"}), 404
